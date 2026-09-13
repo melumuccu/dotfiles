@@ -15,6 +15,13 @@ import git_commit_command as git_commit
 import kf_lint_cli as kf_lint
 
 
+def with_invocation_hint(agent_message: str, kf_lint_bin: str | None) -> str:
+    hint = kf_lint.get_commit_hint("invocation", kf_lint_bin) if kf_lint_bin else None
+    if not hint:
+        return agent_message
+    return f"{agent_message}\n\nHint:\n{hint}"
+
+
 def main() -> None:
     try:
         payload = json.loads(sys.stdin.read())
@@ -29,15 +36,15 @@ def main() -> None:
     cwd_path = Path(default_cwd).expanduser().resolve() if isinstance(default_cwd, str) and default_cwd else None
 
     commits, parse_error = git_commit.parse_git_commits(command.strip(), cwd_path)
+    kf_lint_bin = kf_lint.resolve_kf_lint()
     if parse_error:
         hook_io.deny(
             f"kf-lint blocked git commit: {parse_error}",
-            f"Commit command blocked by kf-lint hook: {parse_error}",
+            with_invocation_hint(f"Commit command blocked by kf-lint hook: {parse_error}", kf_lint_bin),
         )
     if not commits:
         hook_io.allow()
 
-    kf_lint_bin = kf_lint.resolve_kf_lint()
     if not kf_lint_bin:
         hook_io.deny(
             "kf-lint CLI is unavailable; commit blocked.",
@@ -63,7 +70,7 @@ def main() -> None:
             reason = message_result.reason or "unsupported commit message form"
             hook_io.deny(
                 f"kf-lint blocked commit message: {reason}",
-                f"Commit message blocked by kf-lint hook: {reason}",
+                with_invocation_hint(f"Commit message blocked by kf-lint hook: {reason}", kf_lint_bin),
             )
 
         temp_file: Path | None = None
