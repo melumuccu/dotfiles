@@ -35,3 +35,4 @@ tmp/
 *.crt
 cookies.*
 credentials
+**/.claude/settings.local.json

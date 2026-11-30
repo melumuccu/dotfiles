@@ -17,7 +17,7 @@ from kf_lint_test_support import (
     run_hook,
 )
 
-GOOD_COMMIT_CMD = "git commit -m 'fix__: lint_hook検証' -m '- 概要: hook\\n- Why: test'"
+GOOD_COMMIT_CMD = "git commit -m 'fix__: kf-lint > hook検証' -m '- 概要: hook\\n- Why: test'"
 
 
 class CommitMessageHookTests(unittest.TestCase):
@@ -45,6 +45,7 @@ class CommitMessageHookTests(unittest.TestCase):
         )
         self.assertEqual(out.get("permission"), "deny")
         self.assertIn("commit/japanese-prefix-format", out.get("agent_message", ""))
+        self.assertIn("Hint:", out.get("agent_message", ""))
 
     def test_good_message_allows(self) -> None:
         self.repo.write("styles/good.css", GOOD_CSS)
@@ -116,6 +117,8 @@ class CommitMessageHookTests(unittest.TestCase):
             self.env,
         )
         self.assertEqual(out.get("permission"), "deny")
+        self.assertIn("Hint:", out.get("agent_message", ""))
+        self.assertIn("git commit -F /tmp/commit-msg.txt", out.get("agent_message", ""))
 
     def test_parse_failure_denies(self) -> None:
         code, out = run_hook(
@@ -141,7 +144,7 @@ class CommitMessageHookTests(unittest.TestCase):
         self.repo.stage("styles/good.css")
         run_hook(
             COMMIT_MESSAGE_HOOK,
-            {"command": "git commit -m 'fix__: lint_hook検証\\n\\n- 概要: hook\\n- Why: test'", "cwd": str(self.repo.root)},
+            {"command": "git commit -m 'fix__: kf-lint > hook検証\\n\\n- 概要: hook\\n- Why: test'", "cwd": str(self.repo.root)},
             self.env,
         )
         after = set(Path(tempfile.gettempdir()).glob("kf-lint-commit-msg-*"))
@@ -154,7 +157,7 @@ class CommitMessageHookTests(unittest.TestCase):
         code, out = run_hook(
             COMMIT_MESSAGE_HOOK,
             {
-                "command": "git ci -m 'fix__: lint_hook検証' -m '- 概要: hook\\n- Why: test'",
+                "command": "git ci -m 'fix__: kf-lint > hook検証' -m '- 概要: hook\\n- Why: test'",
                 "cwd": str(self.repo.root),
             },
             self.env,

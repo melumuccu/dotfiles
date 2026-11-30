@@ -541,7 +541,6 @@
     "workbench.editor.splitInGroupLayout": "vertical",
     "workbench.editor.tabSizing": "shrink",
     "xml.format.legacy": true,
-    "cursor.composer.usageSummaryDisplay": "always",
     "cursor.general.glassShowWarningNotifications": true,
     "cursor.composer.shouldChimeAfterChatFinishes": true,
     "cursor.worktreeMaxCount": 5,
@@ -569,5 +568,12 @@
     "gitlens.views.commits.showBranchComparison": false,
     "gitlens.views.commits.pullRequests.enabled": false,
     "cursor.composer.conversationDensity": "compact-ungrouped",
-    "cursor.general.reduceTransparency": true
+    "cursor.general.reduceTransparency": true,
+    "cursor.composer.usageSummaryDisplay": "always",
+    "workbench.editorAssociations": {
+        "*.csv": "default",
+        "*.tsv": "default",
+        "*.tab": "default",
+        "*.psv": "default"
+    }
 }

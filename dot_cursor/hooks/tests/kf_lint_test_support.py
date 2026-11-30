@@ -47,7 +47,7 @@ GOOD_CSS = textwrap.dedent(
 
 GOOD_COMMIT = textwrap.dedent(
     """
-    fix__: lint_hook検証
+    fix__: kf-lint > hook検証
 
     - 概要: hook検証
     - Why: 本番導入前確認

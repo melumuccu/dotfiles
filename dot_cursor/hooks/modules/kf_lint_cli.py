@@ -98,6 +98,21 @@ def run_kf_lint_commit_msg(repo_root: Path, message_file: Path, kf_lint: str) ->
     return ([{"ruleId": "commit/japanese-prefix-format", "message": payload, "severity": "error"}], proc.returncode)
 
 
+def get_commit_hint(kind: str, kf_lint: str | None) -> str | None:
+    if not kf_lint:
+        return None
+    proc = subprocess.run(
+        [kf_lint, "commit-hint", kind],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    hint = proc.stdout.strip()
+    return hint or None
+
+
 def error_diagnostics(diagnostics: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [item for item in diagnostics if item.get("severity") == "error"]
 

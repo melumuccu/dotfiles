@@ -1,12 +1,21 @@
 {
-  "version": 1,
   "hooks": {
-    "stop": [
+    "afterAgentResponse": [
       {
-        "command": "python3 ./hooks/lint-working-tree.py",
-        "timeout": 60,
-        "loop_limit": 3,
-        "failClosed": false
+        "command": "./hooks/ai-ja-readability/ja-rewrite.py",
+        "timeout": 60
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "./hooks/ai-ja-readability/ja-rewrite.py",
+        "timeout": 60
+      }
+    ],
+    "afterTabFileEdit": [
+      {
+        "command": "./hooks/ai-ja-readability/ja-rewrite.py",
+        "timeout": 60
       }
     ],
     "beforeShellExecution": [
@@ -25,6 +34,20 @@
         "failClosed": true,
         "timeout": 30
       }
+    ],
+    "sessionStart": [
+      {
+        "command": "python3 ./hooks/ai-ja-readability/ai-ja-readability-session-env.py"
+      }
+    ],
+    "stop": [
+      {
+        "command": "python3 ./hooks/lint-working-tree.py",
+        "failClosed": false,
+        "loop_limit": 3,
+        "timeout": 60
+      }
     ]
-  }
+  },
+  "version": 1
 }
