@@ -20,17 +20,19 @@
     ],
     "beforeShellExecution": [
       {
-        "command": "python3 ./hooks/deny-dangerous-shell.py",
-        "failClosed": true,
-        "timeout": 5
-      },
-      {
         "command": "python3 ./hooks/lint-staged-files.py",
         "failClosed": true,
         "timeout": 30
       },
       {
         "command": "python3 ./hooks/lint-commit-message.py",
+        "failClosed": true,
+        "timeout": 30
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "npx -y cc-safety-net@2.9.1 hook --cursor",
         "failClosed": true,
         "timeout": 30
       }
