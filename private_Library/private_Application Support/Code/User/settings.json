@@ -569,5 +569,11 @@
     "gitlens.views.commits.pullRequests.enabled": false,
     "cursor.composer.conversationDensity": "compact-ungrouped",
     "cursor.general.reduceTransparency": true,
-    "cursor.composer.usageSummaryDisplay": "always"
+    "cursor.composer.usageSummaryDisplay": "always",
+    "workbench.editorAssociations": {
+        "*.csv": "default",
+        "*.tsv": "default",
+        "*.tab": "default",
+        "*.psv": "default"
+    }
 }
