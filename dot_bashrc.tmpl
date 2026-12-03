@@ -153,7 +153,8 @@ my_git_stash_show_fzf() {
 
 my_docker_rm_fzf() {
   local selected container_id
-  selected=$(docker ps -a --format '{{.Names}} {{.ID}}' | fzf) || return 1
+  # docker の --format は chezmoi のテンプレートと同じ二重の波括弧を使うので、テンプレートの文字列として出力させる
+  selected=$(docker ps -a --format '{{ "{{.Names}} {{.ID}}" }}' | fzf) || return 1
   container_id="${selected##* }"
   [[ -n "$container_id" ]] || return 1
   docker rm -f "$container_id"
@@ -161,7 +162,7 @@ my_docker_rm_fzf() {
 
 my_docker_rmi_fzf() {
   local selected image_id
-  selected=$(docker images --format '{{.Repository}}:{{.Tag}} {{.ID}}' | fzf) || return 1
+  selected=$(docker images --format '{{ "{{.Repository}}:{{.Tag}} {{.ID}}" }}' | fzf) || return 1
   image_id="${selected##* }"
   [[ -n "$image_id" ]] || return 1
   docker rmi "$image_id"
